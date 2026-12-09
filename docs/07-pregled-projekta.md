@@ -58,3 +58,16 @@ Vse funkcionalnosti MVP so uspešno implementirane in skladne s pripadajočimi u
 4. Frizer izida ne more spremeniti, administrator lahko neprihod popravi v zaključen termin, kar zmanjša noShowCount za 1.
 
 **Izvedba:** Stran »Moj urnik« prikazuje termine izbranega dne z vsemi zahtevanimi podatki in proste vrzeli med njimi, s puščicama pa frizer zamenja dan. Gumba za izid se prikažeta šele po začetku termina, zaledje pa zahtevo pred tem zavrne. Status termina in noShowCount stranke se posodobita v isti transakciji. Izid je mogoče nastaviti samo potrjenemu terminu, zato ga frizer kasneje ne more spremeniti. Administrator ima za popravek neprihoda stran »Neprihodi«.
+
+### US-13 – Samodejna blokada po neprihodih
+
+Specifikacija, načrt in naloge: `docs/specs/001-samodejna-blokada/`. Besedila vmesnika so v slovenščini, kot v `spec.md`.
+
+1. Ko frizer termin označi kot »Neprihod« in noShowCount stranke s tem doseže 3 ali več, se blocked v isti transakciji nastavi na true.
+2. Blokirana stranka na strani »Rezervacija« vidi obvestilo s telefonom salona, gumb za potrditev pa je onemogočen.
+3. Zaledje rezervacijo in prestavitev blokirane stranke zavrne s 403.
+4. Administrator ima stran »Stranke« s številom neprihodov in oznako »Blokirana«.
+5. »Odblokiraj« nastavi blocked na false in noShowCount na 0.
+6. Obstoječi potrjeni termini ostanejo, stranka jih lahko prekliče.
+
+**Izvedba:** Meja 3 neprihodov in sporočilo sta v lib/noShows.ts, funkcija shouldBlock pa je pokrita z enotskim testom. Pri označitvi neprihoda zaledje v isti transakciji poveča noShowCount in po potrebi nastavi blocked. Poti za rezervacijo in prestavitev blokirani stranki vrneta 403, preklic pa ostane dovoljen. Odjemalec stanje prebere z GET /api/appointments/booking-status: na strani »Rezervacija« prikaže obvestilo in onemogoči potrditev, na strani »Moji termini« pa skrije gumb »Prestavi«. Nov router adminClients ponuja seznam strank in odblokiranje. Popravek neprihoda na strani »Neprihodi« zmanjša noShowCount, stranke pa ne odblokira.
