@@ -16,7 +16,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
 
 ## Zaledje: poti
 
-- [ ] T3 - zavrnitev rezervacije in prestavitve, stanje rezervacije (kriterij 3)
+- [x] T3 - zavrnitev rezervacije in prestavitve, stanje rezervacije (kriterij 3)
   - Datoteke: `backend/src/routes/appointments.ts`
   - Vsebina: `assertCanBook(client)` vrže `HttpError(403, BLOCKED_MESSAGE)`. Kliče se v `POST /` in v `PUT /:id/reschedule`, zato `ownAppointment` vrne `{ client, appointment }`. Cancel ostane brez preverjanja. Nova pot `GET /booking-status` vrne `{ blocked }` in je registrirana pred potmi z `:id`.
   - Preverjanje: lint in testi uspejo; ročno: blokirana stranka dobi 403 z `BLOCKED_MESSAGE` na `POST /api/appointments` in `PUT /api/appointments/:id/reschedule`, preklic pa uspe; `GET /api/appointments/booking-status` vrne `{ "blocked": true }`.

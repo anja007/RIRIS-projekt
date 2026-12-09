@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Appointment } from '../models/Appointment';
 import { asyncHandler, HttpError } from '../lib/errors';
 import { currentClient } from '../lib/current';
+import { BLOCKED_MESSAGE } from '../lib/noShows';
 import { objectId } from '../lib/validation';
 import { requireAuth, requireRole } from '../middleware/auth';
 import { bookAppointment, rescheduleAppointment } from '../services/booking';
@@ -54,8 +55,22 @@ async function ownAppointment(req: Parameters<typeof currentClient>[0]) {
   const appointment = await Appointment.findById(id);
   if (!appointment) throw new HttpError(404, 'Termin ne obstaja');
   if (String(appointment.clientId) !== String(client._id)) throw new HttpError(403, 'Dostop ni dovoljen');
-  return appointment;
+  return { client, appointment };
 }
+
+/** US-13, kriterij 3: blokirana stranka ne more rezervirati ali prestavljati. */
+function assertCanBook(client: { blocked: boolean }) {
+  if (client.blocked) throw new HttpError(403, BLOCKED_MESSAGE);
+}
+
+// US-13, kriterij 2: stanje za obvestilo na odjemalcu
+appointmentsRouter.get(
+  '/booking-status',
+  asyncHandler(async (req, res) => {
+    const client = await currentClient(req);
+    res.json({ blocked: client.blocked });
+  }),
+);
 
 // US-08: rezervacija
 const bookSchema = z.object({
@@ -70,6 +85,7 @@ appointmentsRouter.post(
   asyncHandler(async (req, res) => {
     const data = bookSchema.parse(req.body);
     const client = await currentClient(req);
+    assertCanBook(client);
     const appointment = await bookAppointment({ ...data, clientId: client._id });
     res.status(201).json(await loadDto(appointment._id));
   }),
@@ -89,7 +105,7 @@ appointmentsRouter.get(
 appointmentsRouter.post(
   '/:id/cancel',
   asyncHandler(async (req, res) => {
-    const appointment = await ownAppointment(req);
+    const { appointment } = await ownAppointment(req);
     if (appointment.status !== 'CONFIRMED') throw new HttpError(409, 'Termin ni več potrjen');
     if (!canChange(appointment)) throw new HttpError(409, DEADLINE_MESSAGE);
     appointment.status = 'CANCELLED';
@@ -107,7 +123,8 @@ appointmentsRouter.put(
   '/:id/reschedule',
   asyncHandler(async (req, res) => {
     const { startsAt } = rescheduleSchema.parse(req.body);
-    const appointment = await ownAppointment(req);
+    const { client, appointment } = await ownAppointment(req);
+    assertCanBook(client);
     if (appointment.status !== 'CONFIRMED') throw new HttpError(409, 'Termin ni več potrjen');
     if (!canChange(appointment)) throw new HttpError(409, DEADLINE_MESSAGE);
     await rescheduleAppointment(appointment._id, startsAt);
