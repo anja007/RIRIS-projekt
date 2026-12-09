@@ -6,6 +6,7 @@ import { Client } from '../models/Client';
 import { Service } from '../models/Service';
 import { asyncHandler, HttpError } from '../lib/errors';
 import { currentHairdresser } from '../lib/current';
+import { shouldBlock } from '../lib/noShows';
 import { addDays, isoWeekday, parseDateKey, toDateKey } from '../lib/time';
 import { dateString, objectId } from '../lib/validation';
 import { requireAuth, requireRole } from '../middleware/auth';
@@ -125,7 +126,15 @@ hairdresserRouter.post(
         const updated = await Appointment.updateOne({ _id: appointment._id, status: 'CONFIRMED' }, { status }, { session });
         if (updated.modifiedCount !== 1) throw new HttpError(409, 'Izid je že nastavljen');
         if (status === 'NO_SHOW') {
-          await Client.updateOne({ _id: appointment.clientId }, { $inc: { noShowCount: 1 } }, { session });
+          const client = await Client.findOneAndUpdate(
+            { _id: appointment.clientId },
+            { $inc: { noShowCount: 1 } },
+            { new: true, session },
+          );
+          // US-13, kriterij 1: blokada v isti transakciji kot neprihod
+          if (client && !client.blocked && shouldBlock(client.noShowCount)) {
+            await Client.updateOne({ _id: client._id }, { blocked: true }, { session });
+          }
         }
       });
     } finally {

@@ -9,7 +9,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
   - Vsebina: `NO_SHOW_BLOCK_LIMIT = 3`, `BLOCKED_MESSAGE`, `shouldBlock(noShowCount)`.
   - Preverjanje: `npm test -w backend`; `shouldBlock` vrne 0 → false, 2 → false, 3 → true, 4 → true; `BLOCKED_MESSAGE` vsebuje »3« in »Pokličite salon«.
 
-- [ ] T2 - samodejna blokada ob označitvi neprihoda (kriterij 1)
+- [x] T2 - samodejna blokada ob označitvi neprihoda (kriterij 1)
   - Datoteke: `backend/src/routes/hairdresser.ts`
   - Vsebina: v outcome se `Client.updateOne($inc)` zamenja s `findOneAndUpdate(..., { new: true, session })`. Ko `shouldBlock` vrne true in stranka še ni blokirana, sledi `updateOne({ blocked: true }, { session })` v isti transakciji.
   - Preverjanje: lint in testi uspejo; pregled kode: oba zapisa imata `{ session }` in sta znotraj `withTransaction`.
