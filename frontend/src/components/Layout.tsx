@@ -12,6 +12,7 @@ const LINKS: Record<Role, { to: string; label: string }[]> = {
     { to: '/admin/hairdressers', label: 'Frizerji' },
     { to: '/admin/services', label: 'Storitve' },
     { to: '/admin/no-shows', label: 'Neprihodi' },
+    { to: '/admin/clients', label: 'Stranke' },
   ],
 };
 

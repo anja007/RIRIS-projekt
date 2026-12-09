@@ -43,7 +43,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
   - Vsebina: pokliče `/appointments/booking-status`. Pri blokirani stranki gumb »Prestavi« ni prikazan, »Prekliči« ostane.
   - Preverjanje: `npm run lint`, `npm run build`; ročno: blokirana stranka vidi potrjene termine samo z gumbom »Prekliči« in termin uspešno prekliče.
 
-- [ ] T8 - administratorska stran »Stranke« (kriterija 4 in 5)
+- [x] T8 - administratorska stran »Stranke« (kriterija 4 in 5)
   - Datoteke: `frontend/src/pages/admin/ClientsPage.tsx` (nova), `frontend/src/App.tsx`, `frontend/src/components/Layout.tsx`
   - Vsebina: tabela s stolpci Ime in priimek, E-pošta, Telefon, Neprihodi, Stanje (oznaka »Blokirana«). Pri blokirani stranki je gumb »Odblokiraj« z `window.confirm`, rezultat prikaže `Alert`, nato se seznam ponovno naloži. Doda se pot `/admin/clients` pod `RequireRole ADMIN` in povezava »Stranke« v `LINKS.ADMIN`.
   - Preverjanje: `npm run lint`, `npm run build`; ročno kot `admin@salonko.si`: seznam prikaže vse stolpce; po »Odblokiraj« izgine oznaka, število neprihodov je 0, stranka lahko spet rezervira.

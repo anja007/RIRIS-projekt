@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import ServicesPage from './pages/admin/ServicesPage';
 import HairdressersPage from './pages/admin/HairdressersPage';
 import NoShowsPage from './pages/admin/NoShowsPage';
+import ClientsPage from './pages/admin/ClientsPage';
 import BookingPage from './pages/client/BookingPage';
 import MyAppointmentsPage from './pages/client/MyAppointmentsPage';
 import SchedulePage from './pages/hairdresser/SchedulePage';
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/admin/hairdressers" element={<HairdressersPage />} />
             <Route path="/admin/services" element={<ServicesPage />} />
             <Route path="/admin/no-shows" element={<NoShowsPage />} />
+            <Route path="/admin/clients" element={<ClientsPage />} />
           </Route>
 
           <Route path="*" element={<Home />} />
