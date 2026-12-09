@@ -4,7 +4,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
 
 ## Zaledje: logika
 
-- [ ] T1 - čista logika blokade z unit testi
+- [x] T1 - čista logika blokade z unit testi
   - Datoteke: `backend/src/lib/noShows.ts` (nova), `backend/src/lib/noShows.test.ts` (nova)
   - Vsebina: `NO_SHOW_BLOCK_LIMIT = 3`, `BLOCKED_MESSAGE`, `shouldBlock(noShowCount)`.
   - Preverjanje: `npm test -w backend`; `shouldBlock` vrne 0 → false, 2 → false, 3 → true, 4 → true; `BLOCKED_MESSAGE` vsebuje »3« in »Pokličite salon«.
