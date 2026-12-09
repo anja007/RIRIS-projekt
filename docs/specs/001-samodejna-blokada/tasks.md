@@ -28,7 +28,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
 
 ## Frontend
 
-- [ ] T5 - tipi API
+- [x] T5 - tipi API
   - Datoteke: `frontend/src/api.ts`
   - Vsebina: `BookingStatus { blocked: boolean }`, `AdminClient { id, firstName, lastName, email, phone, noShowCount, blocked }`.
   - Preverjanje: `npm run build`.
