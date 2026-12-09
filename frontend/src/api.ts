@@ -137,6 +137,22 @@ export interface NoShow {
   hairdresserName: string;
 }
 
+/** Ali je stranka blokirana za spletno rezervacijo (GET /api/appointments/booking-status, US-13). */
+export interface BookingStatus {
+  blocked: boolean;
+}
+
+/** Stranka na administratorski strani »Stranke« (US-13). */
+export interface AdminClient {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  noShowCount: number;
+  blocked: boolean;
+}
+
 /** Javni cenik za korak 1 čarovnika (GET /api/services/catalog). */
 export interface Catalog {
   services: (Service & { hairdressers: string[] })[];

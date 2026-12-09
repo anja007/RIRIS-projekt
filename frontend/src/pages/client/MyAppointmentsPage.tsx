@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { api, ApiError, type Appointment } from '../../api';
+import { api, ApiError, type Appointment, type BookingStatus } from '../../api';
 import { Alert, Button, Note, PageTitle, Panel, StatusPill, type Message } from '../../components/ui';
 import { dateShort, euro, SALON_PHONE, time } from '../../format';
 
@@ -14,9 +14,12 @@ export default function MyAppointmentsPage() {
     location.state?.message ? { kind: 'ok', text: location.state.message } : null,
   );
 
+  const [blocked, setBlocked] = useState(false);
+
   const load = () => api.get<Appointment[]>('/appointments/mine').then(setAppointments);
   useEffect(() => {
     load();
+    api.get<BookingStatus>('/appointments/booking-status').then((s) => setBlocked(s.blocked));
   }, []);
 
   const now = Date.now();
@@ -56,7 +59,8 @@ export default function MyAppointmentsPage() {
                   <Row key={a.id} a={a}>
                     {a.canChange ? (
                       <div className="flex gap-2">
-                        <Button onClick={() => navigate(`/booking?reschedule=${a.id}`)}>Prestavi</Button>
+                        {/* US-13: blokirana stranka ne more prestavljati, preklic ostane (kriterij 6) */}
+                        {!blocked && <Button onClick={() => navigate(`/booking?reschedule=${a.id}`)}>Prestavi</Button>}
                         <Button variant="danger" onClick={() => setCancelling(a)}>
                           Prekliči
                         </Button>

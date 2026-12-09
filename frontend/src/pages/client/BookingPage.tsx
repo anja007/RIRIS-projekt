@@ -5,6 +5,7 @@ import {
   ApiError,
   type Appointment,
   type BookingDay,
+  type BookingStatus,
   type BookingHairdresser,
   type Catalog,
   type Slot,
@@ -14,6 +15,9 @@ import { Alert, Button, Note, PageTitle, Panel } from '../../components/ui';
 import { dateShort, dateWords, euro, freeCount, fromDateKey, SALON_PHONE, time, toDateKey, toMinutes } from '../../format';
 
 const ANY = 'any';
+
+/** Enako besedilo kot BLOCKED_MESSAGE na zaledju (US-13, kriterij 2). */
+const BLOCKED_TEXT = 'Spletna rezervacija je blokirana zaradi 3 neprihodov. Pokličite salon.';
 
 /** Skupine začetnih ur kot v WF-02. */
 const SLOT_GROUPS = [
@@ -48,6 +52,7 @@ export default function BookingPage() {
   const [note, setNote] = useState(params.get('note') ?? '');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [blocked, setBlocked] = useState(false);
 
   const service = services.find((s) => s.id === serviceId);
 
@@ -61,6 +66,11 @@ export default function BookingPage() {
   useEffect(() => {
     api.get<Catalog>('/services/catalog').then((c) => setServices(c.services));
   }, []);
+
+  useEffect(() => {
+    if (user?.role !== 'CLIENT') return;
+    api.get<BookingStatus>('/appointments/booking-status').then((s) => setBlocked(s.blocked));
+  }, [user]);
 
   // Prestavitev: ista storitev in frizer, začnemo pri izbiri dneva.
   useEffect(() => {
@@ -150,7 +160,11 @@ export default function BookingPage() {
       }
       navigate('/my-appointments', { state: { message: rescheduleId ? 'Termin je prestavljen.' : 'Termin je rezerviran.' } });
     } catch (err) {
-      if (err instanceof ApiError && err.status === 409) {
+      if (err instanceof ApiError && err.status === 403) {
+        // blokada med ogledom strani: zaledje je zavrnilo, osvežimo prikaz
+        setBlocked(true);
+        setError(err.message);
+      } else if (err instanceof ApiError && err.status === 409) {
         // US-08, kriterij 2: sporočilo in osvežen seznam ur
         setError(err.message);
         await loadSlots();
@@ -176,6 +190,11 @@ export default function BookingPage() {
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-5">
+          {blocked && (
+            <Alert>
+              {BLOCKED_TEXT} Telefon: {SALON_PHONE}
+            </Alert>
+          )}
           {original && (
             <Alert kind="info">
               Prestavljate termin {original.serviceName} ({original.hairdresserName}), {dateShort(original.startsAt)} ob{' '}
@@ -330,7 +349,7 @@ export default function BookingPage() {
                 <Alert>{error}</Alert>
               </div>
             )}
-            <Button variant="primary" className="mt-4 w-full" onClick={confirm} disabled={!slot || busy}>
+            <Button variant="primary" className="mt-4 w-full" onClick={confirm} disabled={!slot || busy || blocked}>
               {rescheduleId ? 'Potrdi prestavitev' : user ? 'Potrdi rezervacijo' : 'Prijava in potrditev'}
             </Button>
             {!user && <p className="mt-3 text-sm text-muted">Za potrditev se prijavite ali ustvarite račun stranke.</p>}

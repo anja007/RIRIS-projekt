@@ -1,0 +1,75 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "permissions": {
+      "allow": [
+        "Bash(npm run lint *)",
+        "Bash(npm test *)",
+        "Bash(npm run build *)",
+        "Bash(npm run typecheck *)",
+        "Bash(npx eslint *)",
+        "Bash(npx vitest *)",
+        "Bash(git status *)",
+        "Bash(git diff *)",
+        "Bash(git log *)",
+        "Bash(git branch *)",
+        "Bash(git add *)",
+        "Bash(git commit *)",
+        "Bash(git switch *)",
+        "Bash(git checkout -b *)"
+      ],
+      "ask": [
+        "Bash(git push *)",
+        "Bash(npm install *)",
+        "Bash(npm uninstall *)",
+        "Bash(npm run db:seed *)",
+        "Bash(docker *)",
+        "Edit(/.github/**)",
+        "Edit(/backend/src/models/**)",
+        "Edit(/backend/src/seed.ts)",
+        "Edit(/docker-compose.yml)",
+        "Edit(**/.env.example)",
+        "Edit(**/package.json)",
+        "Edit(/package-lock.json)",
+        "Edit(/docs/adr/0*.md)",
+        "Edit(/.claude/**)",
+        "Edit(/.mcp.json)",
+        "Edit(/AGENTS.md)",
+        "Edit(/CLAUDE.md)"
+      ],
+      "deny": [
+        "Read(**/.env)",
+        "Read(**/.env.local)",
+        "Read(**/.env.*.local)",
+        "Read(**/*.pem)",
+        "Read(**/*.key)",
+        "Edit(**/.env)",
+        "Bash(cat *.env*)",
+        "Bash(type *.env*)",
+        "Bash(rm -rf *)",
+        "Bash(rm -fr *)",
+        "Bash(rm -r *)",
+        "Bash(git push --force *)",
+        "Bash(git push -f *)",
+        "Bash(git push * --force *)",
+        "Bash(git push * -f *)",
+        "Bash(git push --force-with-lease *)",
+        "Bash(git reset --hard *)",
+        "Bash(git clean *)"
+      ]
+    },
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "Edit|Write|MultiEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node",
+              "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/lint-changed.mjs"],
+              "timeout": 60
+            }
+          ]
+        }
+      ]
+    }
+}

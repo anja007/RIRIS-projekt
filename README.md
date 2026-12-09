@@ -93,6 +93,26 @@ Skripta `npm run db:seed` vnese tudi nekaj terminov stranke Ana, zato je mogoče
 | Frizer | nina@salonko.si | Moj urnik: današnji termin označi kot »Zaključen« ali »Neprihod«, prekliči prihodnji termin z razlogom |
 | Administrator | admin@salonko.si | Storitve, Frizerji (nov frizer, storitve, delovni čas), Neprihodi (popravek v zaključen) |
 
+## Agentno programiranje
+
+Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
+
+### Namestitev
+
+1. Namestite Claude Code po navodilih na https://code.claude.com/docs in se prijavite.
+
+### Datoteke za agenta
+
+| Datoteka ali mapa | Namen |
+|---|---|
+| `AGENTS.md` | navodila za agenta: ukazi, struktura, konvencije, pravila in varnostne omejitve |
+| `CLAUDE.md` | kaže na `AGENTS.md`, da Claude Code prebere ista navodila |
+| `.claude/settings.json` | dovoljeni, prepovedani in potrjeni ukazi ter kavelj (hook) za ESLint |
+| `.claude/hooks/lint-changed.mjs` | po vsaki agentovi spremembi zažene `eslint --fix` na spremenjeni datoteki |
+| `.claude/skills/` | ponovljivi postopki: `spec-workflow`, `add-api-endpoint` |
+| `.mcp.json` | strežnik GitHub MCP za pull requeste |
+| `docs/specs/` | specifikacije funkcionalnosti, razvitih z agentom (`spec.md`, `plan.md`, `tasks.md`) |
+
 ## Dokumentacija
 
 - [01 – Zasnova rešitve](docs/01-zasnova-resitve.md)
