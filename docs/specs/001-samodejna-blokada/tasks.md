@@ -21,7 +21,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
   - Vsebina: `assertCanBook(client)` vrže `HttpError(403, BLOCKED_MESSAGE)`. Kliče se v `POST /` in v `PUT /:id/reschedule`, zato `ownAppointment` vrne `{ client, appointment }`. Cancel ostane brez preverjanja. Nova pot `GET /booking-status` vrne `{ blocked }` in je registrirana pred potmi z `:id`.
   - Preverjanje: lint in testi uspejo; ročno: blokirana stranka dobi 403 z `BLOCKED_MESSAGE` na `POST /api/appointments` in `PUT /api/appointments/:id/reschedule`, preklic pa uspe; `GET /api/appointments/booking-status` vrne `{ "blocked": true }`.
 
-- [ ] T4 - administratorske poti za stranke (kriterija 4 in 5)
+- [x] T4 - administratorske poti za stranke (kriterija 4 in 5)
   - Datoteke: `backend/src/routes/adminClients.ts` (nova), `backend/src/app.ts`
   - Vsebina: `GET /api/admin/clients` vrne DTO `{ id, firstName, lastName, email, phone, noShowCount, blocked }`, razvrščen po priimku in imenu. `POST /api/admin/clients/:id/unblock` nastavi `blocked: false` in `noShowCount: 0`; odgovori 400, 404, 409 »Stranka ni blokirana«. Router je zaščiten z `requireAuth` in `requireRole('ADMIN')`.
   - Preverjanje: lint in testi uspejo; ročno: admin dobi seznam brez `passwordHash`, stranka ali frizer dobi 403; unblock vrne 200, ponovni klic 409, neobstoječi id 404.

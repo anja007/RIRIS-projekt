@@ -8,6 +8,7 @@ import { bookingRouter } from './routes/booking';
 import { appointmentsRouter } from './routes/appointments';
 import { hairdresserRouter } from './routes/hairdresser';
 import { adminAppointmentsRouter } from './routes/adminAppointments';
+import { adminClientsRouter } from './routes/adminClients';
 
 export function createApp() {
   const app = express();
@@ -26,6 +27,7 @@ export function createApp() {
   app.use('/api/appointments', appointmentsRouter);
   app.use('/api/hairdresser', hairdresserRouter);
   app.use('/api/admin/appointments', adminAppointmentsRouter);
+  app.use('/api/admin/clients', adminClientsRouter);
 
   app.use(errorHandler);
   return app;
