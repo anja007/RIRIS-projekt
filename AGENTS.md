@@ -10,6 +10,7 @@ Vse zaženi iz korena repozitorija (npm workspaces: `backend`, `frontend`).
 | Naloga                      | Ukaz                   |
 | --------------------------- | ---------------------- |
 | Namestitev                  | `npm install`          |
+| Napravi env datoteko        | `cp backend/.env.example backend/.env` |
 | Zagon MongoDB               | `docker compose up -d` |
 | Testni podatki              | `npm run db:seed`      |
 | Zagon backenda in frontenda | `npm run dev`          |
