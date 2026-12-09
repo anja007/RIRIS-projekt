@@ -33,7 +33,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
   - Vsebina: `BookingStatus { blocked: boolean }`, `AdminClient { id, firstName, lastName, email, phone, noShowCount, blocked }`.
   - Preverjanje: `npm run build`.
 
-- [ ] T6 - obvestilo o blokadi na strani »Rezervacija« (kriterij 2)
+- [x] T6 - obvestilo o blokadi na strani »Rezervacija« (kriterij 2)
   - Datoteke: `frontend/src/pages/client/BookingPage.tsx`
   - Vsebina: za prijavljeno stranko pokliče `/appointments/booking-status`. Če je stranka blokirana, prikaže `<Alert>` z besedilom »Spletna rezervacija je blokirana zaradi 3 neprihodov. Pokličite salon.« in `SALON_PHONE`, gumb za potrditev pa je onemogočen (tudi pri prestavitvi). 403 iz `confirm()` nastavi `blocked = true` in prikaže sporočilo strežnika.
   - Preverjanje: `npm run lint`, `npm run build`; ročno kot blokirana stranka: obvestilo s telefonom je vidno, gumb je onemogočen; neblokirana stranka ne vidi spremembe.
