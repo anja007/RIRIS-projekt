@@ -38,7 +38,7 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
   - Vsebina: za prijavljeno stranko pokliče `/appointments/booking-status`. Če je stranka blokirana, prikaže `<Alert>` z besedilom »Spletna rezervacija je blokirana zaradi 3 neprihodov. Pokličite salon.« in `SALON_PHONE`, gumb za potrditev pa je onemogočen (tudi pri prestavitvi). 403 iz `confirm()` nastavi `blocked = true` in prikaže sporočilo strežnika.
   - Preverjanje: `npm run lint`, `npm run build`; ročno kot blokirana stranka: obvestilo s telefonom je vidno, gumb je onemogočen; neblokirana stranka ne vidi spremembe.
 
-- [ ] T7 - skrit gumb »Prestavi« za blokirano stranko (kriterij 6)
+- [x] T7 - skrit gumb »Prestavi« za blokirano stranko (kriterij 6)
   - Datoteke: `frontend/src/pages/client/MyAppointmentsPage.tsx`
   - Vsebina: pokliče `/appointments/booking-status`. Pri blokirani stranki gumb »Prestavi« ni prikazan, »Prekliči« ostane.
   - Preverjanje: `npm run lint`, `npm run build`; ročno: blokirana stranka vidi potrjene termine samo z gumbom »Prekliči« in termin uspešno prekliče.
