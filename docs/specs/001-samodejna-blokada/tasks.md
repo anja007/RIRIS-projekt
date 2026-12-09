@@ -50,11 +50,13 @@ Vsaka naloga je en commit (`feat(US-13): ...`, `test(US-13): ...`, `docs(US-13):
 
 ## Končno preverjanje in dokumentacija
 
-- [ ] T9 - celovito ročno preverjanje in dokumentacija
+- [x] T9 - celovito ročno preverjanje in dokumentacija
   - Datoteke: `docs/05-uporabniske-zgodbe.md`, `docs/07-pregled-projekta.md`, `docs/specs/001-samodejna-blokada/tasks.md`
   - Vsebina: ročni scenarij od začetka do konca je stranka s tremi neprihodi, nato blokada, zavrnjena rezervacija, preklic, odblokiranje in nova rezervacija. Preveri se tudi odločitev iz specifikacije: popravek neprihoda pri blokirani stranki zmanjša `noShowCount`, `blocked` pa ostane `true`. Stanje US-13 v tabeli se posodobi z opombo, da velja slovensko besedilo iz `spec.md`, v `docs/07` se doda opomba o implementaciji.
   - Preverjanje: `npm run lint`, `npm test` in `npm run build` uspejo.
 
 ## Odstopanja od načrta
 
-(zaenkrat brez)
+1. T9: ročno preverjanje je potekalo prek API-ja (curl) z začasno testno stranko, ne prek UI-ja. Pretekle potrjene termine je bilo treba vstaviti neposredno v bazo, ker API ne sprejme rezervacije v preteklosti. Testni podatki so bili po preverjanju izbrisani, `seed.ts` ni bil spremenjen.
+2. T9: prikaz v brskalniku (obvestilo, onemogočen gumb, skrit »Prestavi«, stran »Stranke«) ni bil ročno preverjen; preverjena sta lint in build.
+3. T9: v `docs/05-uporabniske-zgodbe.md` ni dodan stolpec stanja (odločitev uporabnika), dodana je samo opomba pod US-13.

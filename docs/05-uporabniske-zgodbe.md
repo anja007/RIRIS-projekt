@@ -160,6 +160,7 @@ Uporabniške zgodbe za vse načrtovane funkcionalnosti iz `02-funkcionalnosti-in
   2. Blokirana stranka vidi »Online booking is blocked after 3 no-shows. Call the salon.«, gumb za potrditev je onemogočen, API pa rezervacijo zavrne s 403.
   3. Seznam strank prikazuje število neprihodov vsake stranke in oznako »Blocked«; »Unblock« nastavi `blocked` nazaj na false.
   4. Obstoječi potrjeni termini blokirane stranke ostanejo.
+- **Opomba:** implementirano po `docs/specs/001-samodejna-blokada/`. Besedila vmesnika so v slovenščini (»Spletna rezervacija je blokirana zaradi 3 neprihodov. Pokličite salon.«, »Blokirana«, »Odblokiraj«) in nadomeščajo angleška besedila v kriterijih zgoraj.
 
 ### US-14 – E-poštna potrditev in opomnik
 - **Funkcionalnost:** F10 E-poštna potrditev in opomnik
